@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer: r } = require('electron');
+contextBridge.exposeInMainWorld('api', {
+  open: () => r.invoke('open'), folder: () => r.invoke('folder'),
+  exist: ps => r.invoke('exist', ps), meta: p => r.invoke('meta', p),
+  win: a => r.send('win', a),
+  coverData: u => r.invoke('cover-data', u), appIcon: () => r.invoke('app-icon'),
+  pickImage: k => r.invoke('pick-image', k), fileInfo: p => r.invoke('file-info', p), reveal: p => r.invoke('reveal', p),
+  lyrics: (p, ar, t, d, o) => r.invoke('lyrics', p, ar, t, d, o),
+  lyricsOnline: (p, ar, t, d, s) => r.invoke('lyrics-online', p, ar, t, d, s),
+  lyricsSave: (p, ar, t, o) => r.invoke('lyrics-save', p, ar, t, o),
+  lyricsDel: (p, ar, t) => r.invoke('lyrics-del', p, ar, t),
+  lyricsStats: () => r.invoke('lyrics-stats'),
+  lyricsClear: () => r.invoke('lyrics-clear'),
+  spState: () => r.invoke('sp-state'),
+  spLogin: id => r.invoke('sp-login', id),
+  spLogout: () => r.invoke('sp-logout'),
+  spApi: (m, p, b) => r.invoke('sp-api', m, p, b),
+  spToken: () => r.invoke('sp-token'),
+  netGet: () => r.invoke('net-get'),
+  netSet: (m, x) => r.invoke('net-set', m, x),
+  netTest: () => r.invoke('net-test'),
+  scState: () => r.invoke('sc-state'),
+  scLogin: (i, s) => r.invoke('sc-login', i, s),
+  scLogout: () => r.invoke('sc-logout'),
+  scApi: (m, p, b) => r.invoke('sc-api', m, p, b)
+});
